@@ -1,0 +1,11 @@
+# CodeQL configuration used by codeql-custom.yml.
+name: "Certy CodeQL config"
+
+# Run a broader set of security queries than the default suite.
+queries:
+  - uses: security-extended
+
+# Do not scan test code.
+paths-ignore:
+  - "**/tests/**"
+  - "**/test/**"

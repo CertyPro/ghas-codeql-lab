@@ -1,0 +1,23 @@
+# TEACHING EXAMPLE (manual run) - the shape of the standard generated workflow for
+# a single language. Kept on workflow_dispatch so it does not duplicate the matrix
+# scan. Compare this with "default setup" configured from the Settings UI.
+name: CodeQL (default example)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/autobuild@v3
+      - uses: github/codeql-action/analyze@v3

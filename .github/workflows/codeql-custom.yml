@@ -1,0 +1,22 @@
+# TEACHING EXAMPLE (manual run) - advanced setup using a config file and an
+# extended query suite. Kept on workflow_dispatch to avoid duplicate scans.
+name: CodeQL (custom config example)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          config-file: ./codeql/config/codeql-config.yml
+      - uses: github/codeql-action/analyze@v3
